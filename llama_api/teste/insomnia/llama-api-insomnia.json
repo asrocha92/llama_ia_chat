@@ -1,0 +1,75 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-12-17T12:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_llama_api",
+      "parentId": null,
+      "_type": "workspace",
+      "name": "LLaMA Local API",
+      "description": "Testes da API LLaMA local com JWT e Streaming"
+    },
+    {
+      "_id": "env_llama_api",
+      "parentId": "wrk_llama_api",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "token": ""
+      }
+    },
+    {
+      "_id": "req_login",
+      "parentId": "wrk_llama_api",
+      "_type": "request",
+      "name": "Login (JSON)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"123456\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_chat_stream",
+      "parentId": "wrk_llama_api",
+      "_type": "request",
+      "name": "Chat (Streaming)",
+      "description": "Timeout configurado para 0 (infinito) para aguardar resposta completa",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chat/stream",
+      "metaSortKey": -1000000000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "timeout": 0,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prompt\": \"Explique JWT de forma simples\",\n  \"max_tokens\": 200,\n  \"temperature\": 0.7\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ]
+}

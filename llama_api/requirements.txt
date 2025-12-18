@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+llama-cpp-python
+sqlalchemy
+pydantic
+python-jose
+bcrypt
+python-multipart
